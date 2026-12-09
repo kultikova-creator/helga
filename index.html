@@ -16,36 +16,37 @@ body{margin:0;color:var(--ink);font:400 1.3rem/1.45 "Helga","Comic Sans MS",curs
 body::before{content:"";position:fixed;inset:0;z-index:-1;
   background:var(--paper) url("background.jpg") calc(50% + 5vw) calc(50% - 6vh) / cover no-repeat}
 
-/* Text lives in the empty left half and is centred in it, so the page reads as two balanced halves */
+/* Text lives in the empty left half and is centred in it */
 main{
   min-height:100vh;min-height:100svh;
   width:50%;margin-left:4vw;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;
-  padding:clamp(2rem,6vh,4rem) clamp(1.5rem,4vw,4rem);
+  padding:clamp(2rem,5vh,3.5rem) clamp(1.5rem,4vw,4rem);
 }
-h1{font-weight:400;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.02;margin:0 0 1rem;max-width:14ch}
+h1{font-weight:400;font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;margin:0 0 .9rem;max-width:16ch}
 p{margin:0}
-.thanks{max-width:26rem;font-size:1.6rem;line-height:1.35}
+.thanks{max-width:28rem;font-size:2rem;line-height:1.25}
 
-.donate{display:flex;align-items:flex-start;gap:clamp(1.5rem,3vw,3rem);justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
-.option{display:flex;flex-direction:column;align-items:center;gap:1rem}
-.qr{display:block;background:#fff;padding:.6rem;border-radius:12px;width:8.5rem;height:auto;image-rendering:pixelated}
+.donate{display:flex;flex-direction:column;gap:1.75rem;margin-top:2rem}
+.ask{font-size:1.5rem;line-height:1.25;margin-bottom:.7rem}
+.row{display:flex;gap:1.25rem;align-items:center;justify-content:center}
+.qr{display:block;background:#fff;padding:.6rem;border-radius:12px;width:7.5rem;height:auto;image-rendering:pixelated}
 .qr.paypal{image-rendering:auto}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font:inherit;
   padding:.5rem 1.4rem;border-radius:999px;text-decoration:none}
 .btn:hover{background:var(--blue)}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 .btn:focus-visible{border-radius:999px}
-.work{margin-top:1.75rem;font-size:1.5rem}
+.work{margin-top:2rem;font-size:1.5rem;line-height:1.25;max-width:26rem}
 .work a{color:var(--blue)}
-footer{margin-top:2.5rem}
+footer{margin-top:2rem}
 
 /* Narrow screens: one centred column, drawing softly behind it */
 @media (max-width:860px){
   body::before{background-size:130vw auto;background-position:center bottom;opacity:.4}
   main{width:100%;margin-left:0;min-height:auto;justify-content:flex-start;padding:2.5rem 1.25rem 5rem}
-  .qr{width:7.5rem}
+  .thanks{font-size:1.7rem}
 }
 </style>
 </head>
@@ -56,16 +57,22 @@ footer{margin-top:2.5rem}
 
   <div class="donate">
     <div class="option">
-      <a href="https://boosty.to/okultikova/donate?forPost=11080508" aria-label="Donate on Boosty"><img class="qr" src="boosty-qr.png" alt="QR code to donate on Boosty" width="450" height="450"></a>
-      <a class="btn" href="https://boosty.to/okultikova/donate?forPost=11080508">Donate on Boosty</a>
+      <p class="ask">Please donate on Boosty, a site similar to Patreon.</p>
+      <div class="row">
+        <a href="https://boosty.to/okultikova/donate?forPost=11080508" aria-label="Donate on Boosty"><img class="qr" src="boosty-qr.png" alt="QR code to donate on Boosty" width="450" height="450"></a>
+        <a class="btn" href="https://boosty.to/okultikova/donate?forPost=11080508">Donate on Boosty</a>
+      </div>
     </div>
     <div class="option">
-      <a href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436" aria-label="Donate with PayPal"><img class="qr paypal" src="paypal-qr.png" alt="QR code to donate with PayPal" width="491" height="491"></a>
-      <a class="btn" href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436">Donate with PayPal</a>
+      <p class="ask">Or donate with PayPal.</p>
+      <div class="row">
+        <a href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436" aria-label="Donate with PayPal"><img class="qr paypal" src="paypal-qr.png" alt="QR code to donate with PayPal" width="491" height="491"></a>
+        <a class="btn" href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436">Donate with PayPal</a>
+      </div>
     </div>
   </div>
 
-  <p class="work"><a href="https://boosty.to/okultikova">See my work and commissions</a></p>
+  <p class="work"><a href="https://boosty.to/okultikova">See my watercolor art and order a commission here.</a></p>
 
   <footer>Much love,<br>Helga and Barney</footer>
 </main>
