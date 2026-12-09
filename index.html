@@ -6,11 +6,11 @@
 <title>Help Helga and Barney stay warm this winter</title>
 <meta name="description" content="Helga, an animator who lost her job to AI, is raising $2,000 to keep her home through winter with her daughter and her dog Barney.">
 <style>
-@font-face{font-family:"Helga";src:url("helgafont.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Kalam";src:url("kalam.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--paper:#f1f2e2;--ink:#152b42;--blue:#1f4a74;color-scheme:light}
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 1.3rem/1.45 "Helga","Comic Sans MS",cursive}
+body{margin:0;color:var(--ink);font:400 1.1rem/1.5 "Kalam","Segoe Print","Bradley Hand",cursive}
 
 /* The drawing fills the whole screen; the figure sits right of centre */
 body::before{content:"";position:fixed;inset:0;z-index:-1;
@@ -24,21 +24,21 @@ main{
   text-align:center;
   padding:clamp(2rem,5vh,3.5rem) clamp(1.5rem,4vw,4rem);
 }
-h1{font-weight:400;font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;margin:0 0 .9rem;max-width:16ch}
+h1{font-weight:400;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;margin:0 0 .9rem;max-width:18ch}
 p{margin:0}
-.thanks{max-width:28rem;font-size:2rem;line-height:1.25}
+.thanks{max-width:28rem;font-size:1.6rem;line-height:1.35}
 
 .donate{display:flex;flex-direction:column;gap:1.75rem;margin-top:2rem}
-.ask{font-size:1.5rem;line-height:1.25;margin-bottom:.7rem}
+.ask{font-size:1.25rem;line-height:1.35;margin-bottom:.7rem}
 .row{display:flex;gap:1.25rem;align-items:center;justify-content:center}
 .qr{display:block;background:#fff;padding:.6rem;border-radius:12px;width:7.5rem;height:auto;image-rendering:pixelated}
 .qr.paypal{image-rendering:auto}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font:inherit;
-  padding:.5rem 1.4rem;border-radius:999px;text-decoration:none}
+  padding:.35rem 1.3rem;border-radius:999px;text-decoration:none}
 .btn:hover{background:var(--blue)}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 .btn:focus-visible{border-radius:999px}
-.work{margin-top:2rem;font-size:1.5rem;line-height:1.25;max-width:26rem}
+.work{margin-top:2rem;font-size:1.25rem;line-height:1.35;max-width:26rem}
 .work a{color:var(--blue)}
 footer{margin-top:2rem}
 
@@ -46,7 +46,7 @@ footer{margin-top:2rem}
 @media (max-width:860px){
   body::before{background-size:130vw auto;background-position:center bottom;opacity:.4}
   main{width:100%;margin-left:0;min-height:auto;justify-content:flex-start;padding:2.5rem 1.25rem 5rem}
-  .thanks{font-size:1.7rem}
+  .thanks{font-size:1.45rem}
 }
 </style>
 </head>
