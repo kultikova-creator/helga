@@ -10,50 +10,64 @@
 :root{--paper:#f1f2e4;--ink:#152b42;--blue:#1f4a74;color-scheme:light}
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 1.2rem/1.45 "Helga","Comic Sans MS",cursive}
+body{margin:0;color:var(--ink);font:400 1.3rem/1.45 "Helga","Comic Sans MS",cursive}
+
+/* The drawing fills the whole screen; the figure sits right of centre */
 body::before{content:"";position:fixed;inset:0;z-index:-1;
-  background:var(--paper) url("background.jpg") right bottom / min(62vw,125vh) auto no-repeat}
-main{width:min(100%,30rem);margin-left:clamp(1.25rem,8vw,7rem);padding:clamp(2rem,7vh,4.5rem) 0 4rem}
-h1{font-weight:400;font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1;margin:0 0 1.25rem}
-p{margin:0 0 1rem}
-a{color:var(--blue)}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-section{margin-top:2.5rem}
-.row{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
-.qr{display:block;background:#fff;padding:.6rem;border-radius:12px;width:8rem;height:auto;image-rendering:pixelated}
-.qr.paypal{width:8.5rem;image-rendering:auto}
+  background:var(--paper) url("background.jpg") center center / cover no-repeat}
+
+/* Text lives in the empty left half and is centred in it, so the page reads as two balanced halves */
+main{
+  min-height:100vh;min-height:100svh;
+  width:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:clamp(2rem,6vh,4rem) clamp(1.5rem,4vw,4rem);
+}
+h1{font-weight:400;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.02;margin:0 0 1rem;max-width:14ch}
+p{margin:0}
+.thanks{max-width:22rem}
+
+.donate{display:flex;gap:clamp(1.5rem,3vw,3rem);justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+.option{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.qr{display:block;background:#fff;padding:.6rem;border-radius:12px;width:8.5rem;height:auto;image-rendering:pixelated}
+.qr.paypal{image-rendering:auto}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font:inherit;
-  padding:.5rem 1.2rem;border-radius:999px;text-decoration:none}
+  padding:.5rem 1.4rem;border-radius:999px;text-decoration:none}
 .btn:hover{background:var(--blue)}
-.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-footer{margin-top:3rem}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.btn:focus-visible{border-radius:999px}
+.work{margin-top:1.75rem;font-size:1.1rem}
+.work a{color:var(--blue)}
+footer{margin-top:2.5rem}
+
+/* Narrow screens: one centred column, drawing softly behind it */
 @media (max-width:860px){
-  body::before{background-size:110vw auto;background-position:center bottom;opacity:.45}
-  main{margin-inline:auto;padding-inline:1.25rem}
+  body::before{background-size:130vw auto;background-position:center bottom;opacity:.4}
+  main{width:100%;min-height:auto;justify-content:flex-start;padding:2.5rem 1.25rem 5rem}
+  .qr{width:7.5rem}
 }
 </style>
 </head>
 <body>
 <main>
   <h1>Help us stay warm this winter</h1>
-  <p>I’m Helga, an animator. This is Barney. Last month I lost my animation job to AI, and I’m raising $2,000 (at least $1,500) for rent and food so we can keep our home.</p>
+  <p class="thanks">Thank you for your kindness and your donations.</p>
 
-  <section>
-    <div class="row">
+  <div class="donate">
+    <div class="option">
       <a href="https://boosty.to/okultikova/donate?forPost=11080508" aria-label="Donate on Boosty"><img class="qr" src="boosty-qr.png" alt="QR code to donate on Boosty" width="450" height="450"></a>
       <a class="btn" href="https://boosty.to/okultikova/donate?forPost=11080508">Donate on Boosty</a>
     </div>
-    <p style="margin-top:1rem"><a href="https://boosty.to/okultikova">See my work and commissions</a></p>
-  </section>
-
-  <section>
-    <div class="row">
+    <div class="option">
       <a href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436" aria-label="Donate with PayPal"><img class="qr paypal" src="paypal-qr.png" alt="QR code to donate with PayPal" width="500" height="561"></a>
       <a class="btn" href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436">Donate with PayPal</a>
     </div>
-  </section>
+  </div>
 
-  <footer>Thank you. Much love, Helga and Barney.</footer>
+  <p class="work"><a href="https://boosty.to/okultikova">See my work and commissions</a></p>
+
+  <footer>Much love,<br>Helga and Barney</footer>
 </main>
 </body>
 </html>
