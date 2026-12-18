@@ -1,580 +1,80 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Части речи: напоминалка и игры</title>
+<title>Help Helga and Barney stay warm this winter</title>
+<meta name="description" content="Helga, an animator who lost her job to AI, is raising $2,000 to keep her home through winter with her daughter and her dog Barney.">
 <style>
-:root{
-  --bg:#f3f7f2; --card:#ffffff; --ink:#1f2a24; --muted:#5b6a60; --line:#cfdccf;
-  --noun:#2a6f97; --verb:#c2410c; --adv:#6d8b1f; --part:#8b3a8b; --adj:#946200; --ger:#0f766e;
-  --ok:#2e7d32; --bad:#b3261e;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#16201a; --card:#1f2c24; --ink:#eef4ee; --muted:#a6b8aa; --line:#33463a;
-    --noun:#6bb6e0; --verb:#ff9a62; --adv:#b6d65a; --part:#d79ad7; --adj:#f0c75e; --ger:#5fd0c5; --ok:#7fd48a; --bad:#ff8b82; }
-}
+@font-face{font-family:"Patrick Hand";src:url("patrick-hand.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{--paper:#f1f2e2;--ink:#152b42;--blue:#1f4a74;color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.55 Georgia,"Times New Roman",serif;padding:0 16px 48px}
-main{max-width:720px;margin:0 auto}
-h1{font-size:2rem;margin:28px 0 4px;line-height:1.2}
-.sub{color:var(--muted);margin:0 0 20px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-nav button,.opt,.next{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px}
-nav button[aria-selected="true"]{border-color:var(--ink);font-weight:bold}
-button:focus-visible,.tok:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-section{display:none}
-section.on{display:block}
-.pos{background:var(--card);border-left:8px solid var(--c);border-radius:8px;padding:12px 16px;margin-bottom:12px}
-.pos h2{margin:0;font-size:1.25rem;color:var(--c)}
-.pos p{margin:4px 0}
-.q{font-style:italic}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;text-align:center}
-.word{font-size:2.4rem;margin:8px 0 16px;font-weight:bold}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{font-weight:bold}
-.opt[data-k="n"]{color:var(--noun)} .opt[data-k="v"]{color:var(--verb)}
-.opt[data-k="a"]{color:var(--adv)} .opt[data-k="p"]{color:var(--part)} .opt[data-k="j"]{color:var(--adj)} .opt[data-k="d"]{color:var(--ger)}
-.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
-.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
-.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
-.msg{min-height:3.2em;margin:14px 0 6px}
-.score{color:var(--muted);margin:0 0 6px}
-.next{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:bold}
-.sent{font-size:1.6rem;line-height:2.2;margin:10px 0}
-.tok{display:inline-block;border:2px solid transparent;border-radius:8px;padding:0 6px;margin:0 2px;cursor:pointer;background:none;font:inherit;color:inherit}
-.tok:hover{border-color:var(--line)}
-.tok.right{background:var(--ok);color:#fff}
-.tok.wrong{background:var(--bad);color:#fff}
-.hint{color:var(--muted);font-size:.95rem}
-.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.grid5 .opt{overflow-wrap:anywhere}
-.opt:disabled{cursor:default}
-.field6{position:relative;height:230px;border:2px dashed var(--line);border-radius:14px;overflow:hidden;margin:10px 0 14px;background:var(--bg)}
-.fall{position:absolute;top:0;transform:translateX(-50%);padding:6px 16px;border-radius:12px;background:var(--card);border:2px solid var(--ink);font-size:1.6rem;font-weight:bold;white-space:nowrap}
-.fall.right{background:var(--ok);color:#fff;border-color:var(--ok)}
-.fall.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
-.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.grid6 .opt{padding:10px 8px;font-size:.95rem}
-@media (max-width:480px){.opts{grid-template-columns:1fr}.word{font-size:2rem}.sent{font-size:1.3rem}}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 1.2rem/1.45 "Patrick Hand","Segoe Print","Bradley Hand",cursive}
+
+/* The drawing fills the whole screen; the figure sits right of centre */
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:var(--paper) url("background.jpg") calc(50% + 5vw) calc(50% - 6vh) / cover no-repeat}
+
+/* Text lives in the empty left half and is centred in it */
+main{
+  min-height:100vh;min-height:100svh;
+  width:50%;margin-left:4vw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:clamp(2rem,5vh,3.5rem) clamp(1.5rem,4vw,4rem);
+}
+h1{font-weight:400;font-size:clamp(2rem,3.4vw,3rem);line-height:1.1;margin:0 0 .9rem;max-width:18ch}
+p{margin:0}
+.thanks{max-width:28rem;font-size:1.8rem;line-height:1.3}
+
+.donate{display:flex;flex-direction:column;gap:1.75rem;margin-top:2rem}
+.ask{font-size:1.4rem;line-height:1.35;margin-bottom:.7rem}
+.row{display:flex;gap:1.25rem;align-items:center;justify-content:center}
+.qr{display:block;background:#fff;padding:.6rem;border-radius:12px;width:7.5rem;height:auto;image-rendering:pixelated}
+.qr.paypal{image-rendering:auto}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font:inherit;
+  padding:.35rem 1.3rem;border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.btn:focus-visible{border-radius:999px}
+.work{margin-top:2rem;font-size:1.4rem;line-height:1.35;max-width:26rem}
+.work a{color:var(--blue)}
+footer{margin-top:2rem}
+
+/* Narrow screens: one centred column, drawing softly behind it */
+@media (max-width:860px){
+  body::before{background-size:130vw auto;background-position:center bottom;opacity:.4}
+  main{width:100%;margin-left:0;min-height:auto;justify-content:flex-start;padding:2.5rem 1.25rem 5rem}
+  .thanks{font-size:1.6rem}
+}
 </style>
 </head>
 <body>
 <main>
-<h1>Части речи</h1>
-<p class="sub">Напомним, чем отличаются существительное, прилагательное, глагол, наречие, причастие и деепричастие, и поиграем.</p>
+  <h1>Help us stay warm this winter</h1>
+  <p class="thanks">Thank you for your kindness and your donations.</p>
 
-<nav role="tablist">
-  <button role="tab" aria-selected="true" data-t="rem">Напоминалка</button>
-  <button role="tab" aria-selected="false" data-t="g1">Игра «Кто это?»</button>
-  <button role="tab" aria-selected="false" data-t="g2">Игра «Найди слово»</button>
-  <button role="tab" aria-selected="false" data-t="g3">Игра «Задай вопрос»</button>
-  <button role="tab" aria-selected="false" data-t="g4">Полные и краткие причастия</button>
-  <button role="tab" aria-selected="false" data-t="g5">Охота за словами</button>
-  <button role="tab" aria-selected="false" data-t="g6">Падающие слова</button>
-</nav>
-
-<section id="rem" class="on">
-  <div class="pos" style="--c:var(--noun)"><h2>Существительное</h2>
-    <p class="q">Кто? Что?</p><p>Называет предмет, живое существо или явление. Изменяется по падежам и числам.</p>
-    <p>кот, дом, река, радость</p></div>
-  <div class="pos" style="--c:var(--adj)"><h2>Прилагательное</h2>
-    <p class="q">Какой? Какая? Какое? Какие?</p><p>Называет признак предмета. Изменяется по родам, числам и падежам и согласуется с существительным.</p>
-    <p>красный мяч, высокая ёлка, тёплое лето</p></div>
-  <div class="pos" style="--c:var(--verb)"><h2>Глагол</h2>
-    <p class="q">Что делать? Что сделать?</p><p>Называет действие. Изменяется по временам и лицам.</p>
-    <p>бежит, читать, нарисовал, спим</p></div>
-  <div class="pos" style="--c:var(--adv)"><h2>Наречие</h2>
-    <p class="q">Как? Где? Когда? Куда?</p><p>Уточняет действие. <b>Не изменяется</b> и обычно стоит рядом с глаголом.</p>
-    <p>быстро, здесь, завтра, вниз</p></div>
-  <div class="pos" style="--c:var(--part)"><h2>Причастие</h2>
-    <p class="q">Что делающий? Что сделавший? (а ещё какой?)</p><p>Описывает предмет по действию. <b>Изменяется</b>, как прилагательное, и образовано от глагола.</p>
-    <p>спящий кот, упавший лист, написанное письмо</p></div>
-  <div class="pos" style="--c:var(--ger)"><h2>Деепричастие</h2>
-    <p class="q">Что делая? Что сделав?</p><p>Называет добавочное действие. <b>Не изменяется</b> и в предложении обычно выделяется запятыми.</p>
-    <p>читая, улыбаясь, прочитав, вернувшись</p></div>
-  <p class="hint">Причастие изменяется (<b>читающий</b> мальчик, <b>читающая</b> девочка), а деепричастие нет: мальчик шёл, <b>читая</b> книгу.</p>
-  <p class="hint">Прилагательное называет просто признак (<b>красный</b> мяч), а причастие ещё и действие (<b>упавший</b> мяч — тот, что упал).</p>
-  <p class="hint">Совет: наречие не меняет окончание, а причастие меняет: спит <b>тихо</b>, но <b>спящий</b> кот, <b>спящая</b> кошка.</p>
-</section>
-
-<section id="g1">
-  <div class="panel">
-    <p class="score" id="s1"></p>
-    <div class="word" id="w1"></div>
-    <div class="opts">
-      <button class="opt" data-k="n">Существительное</button>
-      <button class="opt" data-k="j">Прилагательное</button>
-      <button class="opt" data-k="v">Глагол</button>
-      <button class="opt" data-k="a">Наречие</button>
-      <button class="opt" data-k="p">Причастие</button>
-      <button class="opt" data-k="d">Деепричастие</button>
+  <div class="donate">
+    <div class="option">
+      <p class="ask">Please donate on Boosty, a site similar to Patreon.</p>
+      <div class="row">
+        <a href="https://boosty.to/okultikova/donate?forPost=11080508" aria-label="Donate on Boosty"><img class="qr" src="boosty-qr.png" alt="QR code to donate on Boosty" width="450" height="450"></a>
+        <a class="btn" href="https://boosty.to/okultikova/donate?forPost=11080508">Donate on Boosty</a>
+      </div>
     </div>
-    <p class="msg" id="m1" aria-live="polite"></p>
-    <button class="next" id="n1" hidden>Дальше</button>
-  </div>
-</section>
-
-<section id="g2">
-  <div class="panel">
-    <p class="score" id="s2"></p>
-    <p id="task2" style="margin:0"></p>
-    <div class="sent" id="sent2"></div>
-    <p class="msg" id="m2" aria-live="polite"></p>
-    <button class="next" id="n2" hidden>Дальше</button>
-  </div>
-</section>
-
-<section id="g3">
-  <div class="panel">
-    <p class="score" id="s3"></p>
-    <div class="word" id="w3"></div>
-    <div class="opts" id="o3"></div>
-    <p class="msg" id="m3" aria-live="polite"></p>
-    <button class="next" id="n3" hidden>Дальше</button>
-  </div>
-</section>
-<section id="g4">
-  <div class="pos" style="--c:var(--part)"><h2>Полная и краткая форма</h2>
-    <p>Краткая форма бывает только у <b>страдательных</b> причастий: они называют действие, которое сделали с предметом.</p>
-    <p><b>Полная</b> отвечает на вопрос <i>какой?</i> и описывает предмет: <b>написанное</b> письмо.</p>
-    <p><b>Краткая</b> отвечает на вопрос <i>что сделано?</i> и чаще всего служит сказуемым: письмо <b>написано</b>.</p>
-    <p>Краткая форма меняется по родам и числам: дом <b>построен</b>, школа <b>построена</b>, здание <b>построено</b>, мосты <b>построены</b>.</p></div>
-  <nav id="nav4">
-    <button type="button" aria-selected="true" data-p="pa">Полная или краткая?</button>
-    <button type="button" aria-selected="false" data-p="pb">Вставь краткую форму</button>
-  </nav>
-  <div class="panel" id="pa">
-    <p class="score" id="s4a"></p>
-    <div class="word" id="w4a"></div>
-    <div class="opts" id="o4a"></div>
-    <p class="msg" id="m4a" aria-live="polite"></p>
-    <button class="next" id="n4a" hidden>Дальше</button>
-  </div>
-  <div class="panel" id="pb" style="display:none">
-    <p class="score" id="s4b"></p>
-    <div class="word" id="w4b"></div>
-    <div class="opts" id="o4b"></div>
-    <p class="msg" id="m4b" aria-live="polite"></p>
-    <button class="next" id="n4b" hidden>Дальше</button>
-  </div>
-</section>
-
-<section id="g5">
-  <div class="panel">
-    <p class="score" id="s5">Найди слова нужной части речи, пока не кончилось время. Верно: +1 очко и +4 секунды. Ошибка: −3 секунды.</p>
-    <div class="word" id="t5" style="font-size:1.8rem"></div>
-    <div class="grid5" id="c5"></div>
-    <p class="msg" id="m5" aria-live="polite"></p>
-    <button class="next" id="b5" type="button">Старт</button>
-  </div>
-</section>
-
-<section id="g6">
-  <div class="panel">
-    <p class="score" id="s6">Слово падает сверху. Успей нажать на его часть речи, пока оно не упало! У тебя 3 сердца, а каждые 5 верных ответов подряд возвращают сердце.</p>
-    <div class="field6" id="f6"><div class="fall" id="fw6" style="display:none"></div></div>
-    <div class="grid6" id="o6">
-      <button class="opt" type="button" data-k="n">Существительное</button>
-      <button class="opt" type="button" data-k="j">Прилагательное</button>
-      <button class="opt" type="button" data-k="v">Глагол</button>
-      <button class="opt" type="button" data-k="a">Наречие</button>
-      <button class="opt" type="button" data-k="p">Причастие</button>
-      <button class="opt" type="button" data-k="d">Деепричастие</button>
+    <div class="option">
+      <p class="ask">Or donate with PayPal.</p>
+      <div class="row">
+        <a href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436" aria-label="Donate with PayPal"><img class="qr paypal" src="paypal-qr.png" alt="QR code to donate with PayPal" width="491" height="491"></a>
+        <a class="btn" href="https://www.paypal.com/ncp/payment/XW4UHEEUYD436">Donate with PayPal</a>
+      </div>
     </div>
-    <p class="msg" id="m6" aria-live="polite"></p>
-    <button class="next" id="b6" type="button">Старт</button>
   </div>
-</section>
 
-<p class="hint">Слова и предложения не повторяются, пока не закончится запас (хватит примерно на 10 игр подряд). Прогресс хранится в этом браузере.</p>
-<p><button class="next" id="reset" type="button">Начать со слов заново</button></p>
+  <p class="work"><a href="https://boosty.to/okultikova">See my watercolor art and order a commission here.</a></p>
+
+  <footer>Much love,<br>Helga and Barney</footer>
 </main>
-
-<script>
-var NAMES={d:"деепричастие",n:"существительное",j:"прилагательное",v:"глагол",a:"наречие",p:"причастие"};
-var TASKNAMES={d:"деепричастие",n:"существительное",j:"прилагательное",v:"глагол",a:"наречие",p:"причастие"};
-var WORDS={
- n:["кот","дом","река","школа","книга","окно","мяч","радость","стол","лес","птица","берег","облако","ручей","яблоко","портфель","дерево","поле","ночь","дружба","зима","учитель","корабль","гора","цветок","собака","лампа","тетрадь","море","звезда","картина","мост","ветер","площадь","песня","город","рыба","гроза","чашка","конфета"],
- j:["красный","высокий","весёлый","тёплый","зелёный","маленький","добрый","яркий","холодный","широкий","глубокий","синий","тихий","сильный","мягкий","лёгкий","тяжёлый","старый","новый","острый","прозрачный","солнечный","пушистый","горячий","узкий","смелый","чистый","грязный","сладкий","горький","круглый","длинный","короткий","пустой","светлый","тёмный","душистый","румяный","дружный","золотой"],
- v:["бежит","читать","рисует","спит","пойдём","прыгает","думал","смеются","пишет","плывёт","летит","растёт","играют","строить","считал","поёт","смотрит","ждать","открыл","закрыла","нашли","учится","мечтает","гуляли","рассказать","танцует","поймал","решает","стоит","лежит","сидел","шагает","дышит","помогаем","слушать","купить","готовит","зовёт","несёт","падает"],
- a:["быстро","здесь","завтра","вниз","весело","далеко","домой","громко","тихо","сегодня","вчера","там","вверх","рядом","медленно","повсюду","снаружи","вперёд","назад","дружно","сейчас","всегда","никогда","часто","редко","высоко","низко","близко","слева","справа","везде","поздно","рано","осторожно","смело","красиво","сюда","туда","отсюда","оттуда"],
- p:["спящий","упавший","цветущий","бегущий","тающий","плывущий","летящий","растущий","поющий","играющий","горящий","кипящий","падающий","дремлющий","лежащий","сидящий","мечтающий","читающий","пишущий","рисующий","танцующий","говорящий","ждущий","думающий","сверкающий","шумящий","спешащий","идущий","пришедший","ушедший","выросший","прилетевший","проснувшийся","увидевший","нашедший","вернувшийся","исчезнувший","засмеявшийся","прыгающий","улетевший"],
- d:["читая","играя","бегая","смеясь","думая","рисуя","шагая","глядя","гуляя","говоря","слушая","танцуя","рассказывая","помогая","улыбаясь","наблюдая","мечтая","работая","ожидая","размышляя","прочитав","поиграв","подумав","нарисовав","придя","пообедав","закончив","увидев","услышав","вернувшись","проснувшись","умывшись","открыв","написав","решив","собрав","поймав","вымыв","найдя","упав"]
-};
-var HINTS={d:"Не изменяется, отвечает «что делая?» или «что сделав?» и называет добавочное действие.",n:"Можно спросить «кто? что?».",j:"Отвечает «какой?», называет признак предмета, но не действие.",v:"Называет действие.",a:"Отвечает «как? где? когда?» и не изменяется.",p:"Отвечает «какой?» и образовано от глагола."};
-var used={};try{used=JSON.parse(localStorage.getItem("pr_used")||"{}")}catch(e){}
-function take(ns,pool,n,key){
-  key=key||function(x){return x};
-  var u=used[ns]||[];
-  var fresh=pool.filter(function(x){return u.indexOf(key(x))<0});
-  if(fresh.length<n){u=[];fresh=pool.slice()}
-  var pick=shuffle(fresh).slice(0,n);
-  used[ns]=u.concat(pick.map(key));
-  try{localStorage.setItem("pr_used",JSON.stringify(used))}catch(e){}
-  return pick;
-}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-
-/* tabs */
-var tabs=document.querySelectorAll("nav button");
-tabs.forEach(function(b){b.onclick=function(){
-  tabs.forEach(function(x){x.setAttribute("aria-selected",x===b)});
-  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.t)});
-}});
-
-/* game 1 */
-var deck1=[],i1=0,ok1=0,done1=false;
-function start1(){
-  var all=[];
-  Object.keys(WORDS).forEach(function(k){take("g1"+k,WORDS[k],4).forEach(function(w){all.push({w:w,k:k})})});
-  deck1=shuffle(all);i1=0;ok1=0;show1();
-}
-function show1(){
-  var n1=document.getElementById("n1");
-  if(i1>=deck1.length){
-    document.getElementById("w1").textContent="Готово!";
-    document.getElementById("m1").textContent="Правильных ответов: "+ok1+" из "+deck1.length+".";
-    document.querySelector("#g1 .opts").style.display="none";
-    n1.hidden=false;n1.textContent="Сыграть ещё раз";
-    document.getElementById("s1").textContent="";
-    n1.onclick=function(){document.querySelector("#g1 .opts").style.display="";start1()};
-    return;
-  }
-  done1=false;
-  document.getElementById("w1").textContent=deck1[i1].w;
-  document.getElementById("s1").textContent="Слово "+(i1+1)+" из "+deck1.length+" · верно: "+ok1;
-  document.getElementById("m1").textContent="Какая это часть речи?";
-  n1.hidden=true;n1.textContent="Дальше";
-  n1.onclick=function(){i1++;show1()};
-  document.querySelectorAll("#g1 .opt").forEach(function(b){b.className="opt"});
-}
-document.querySelectorAll("#g1 .opt").forEach(function(b){b.onclick=function(){
-  if(done1||i1>=deck1.length)return;
-  done1=true;var cur=deck1[i1];
-  if(b.dataset.k===cur.k){ok1++;b.classList.add("right");
-    document.getElementById("m1").textContent="Верно! "+HINTS[cur.k]}
-  else{b.classList.add("wrong");
-    document.querySelector('#g1 .opt[data-k="'+cur.k+'"]').classList.add("right");
-    document.getElementById("m1").textContent="Это "+NAMES[cur.k]+". "+HINTS[cur.k]}
-  document.getElementById("s1").textContent="Слово "+(i1+1)+" из "+deck1.length+" · верно: "+ok1;
-  document.getElementById("n1").hidden=false;
-  document.getElementById("n1").focus();
-}});
-
-/* game 2: find the word in a sentence */
-var RAW="n|Кот спит на диване.|кот,диване\nn|Мальчик читает книгу.|мальчик,книгу\nn|В небе плывут облака.|небе,облака\nn|Девочка поливает цветы.|девочка,цветы\nn|Папа купил хлеб.|папа,хлеб\nn|Ветер качает ветки.|ветер,ветки\nn|Учитель раздал тетради.|учитель,тетради\nn|Над озером светит луна.|озером,луна\nn|Птица вьёт гнездо.|птица,гнездо\nn|Дети собирают грибы в лесу.|дети,грибы,лесу\nn|Корабль плывёт по морю.|корабль,морю\nn|Бабушка испекла пирог.|бабушка,пирог\nn|Рыбак поймал рыбу.|рыбак,рыбу\nn|На столе стоит ваза.|столе,ваза\nn|Художник рисует картину.|художник,картину\nn|На крышах лежит снег.|крышах,снег\nn|Автобус едет по мосту.|автобус,мосту\nn|Мышка нашла сыр.|мышка,сыр\nn|Дедушка читает газету.|дедушка,газету\nn|Пастух гонит стадо.|пастух,стадо\nj|Красный мяч лежит на траве.|красный\nj|В саду растут высокие деревья.|высокие\nj|Мы пили горячий чай.|горячий\nj|Девочка надела тёплую шапку.|тёплую\nj|Над лесом светило яркое солнце.|яркое\nj|Мама сварила вкусный суп.|вкусный\nj|По небу плыли белые облака.|белые\nj|У бабушки добрые глаза.|добрые\nj|Хитрая лиса обманула ворону.|хитрая\nj|Мы шли по длинной дороге.|длинной\nj|Сегодня дует холодный ветер.|холодный\nj|Малыш съел сладкую конфету.|сладкую\nj|На полке стоят старые книги.|старые\nj|В реке чистая вода.|чистая\nj|Из трубы шёл серый дым.|серый\nj|Он носит синюю куртку.|синюю\nj|Колючий ёж свернулся клубком.|колючий\nj|В поле цветут душистые травы.|душистые\nj|Маленький щенок спит.|маленький\nj|Тихий вечер опустился на город.|тихий\nv|Девочка рисует цветок.|рисует\nv|Ручей быстро бежит по камням.|бежит\nv|Дети играли во дворе.|играли\nv|Птицы улетают на юг.|улетают\nv|Мы пойдём гулять после обеда.|пойдём,гулять\nv|Папа чинит велосипед.|чинит\nv|Ребята строят снежную крепость.|строят\nv|Собака лает на прохожих.|лает\nv|Я люблю читать сказки.|люблю,читать\nv|Солнце встало над лесом.|встало\nv|Бабушка вяжет носки.|вяжет\nv|Мальчик закрыл окно.|закрыл\nv|Мы вчера смотрели фильм.|смотрели\nv|Рыба плывёт в пруду.|плывёт\nv|Учитель объясняет урок.|объясняет\nv|Девочки поют песню.|поют\nv|Гости пришли вовремя.|пришли\nv|Кошка поймала мышь.|поймала\nv|Дождь стучит по крыше.|стучит\nv|Я хочу узнать правду.|хочу,узнать\na|Кот лениво спит на диване.|лениво\na|Мальчик громко засмеялся.|громко\na|Мы завтра пойдём в зоопарк.|завтра\na|Птицы высоко летают над лесом.|высоко\na|Собака лежала рядом.|рядом\na|Девочка тихо вошла в комнату.|тихо\na|Дети дружно запели песню.|дружно\na|Поезд едет быстро.|быстро\na|Мы вчера ходили в театр.|вчера\na|Бабушка всегда печёт пироги.|всегда\na|Ученик внимательно слушает учителя.|внимательно\na|Сегодня мы идём в кино.|сегодня\na|Самолёт летит далеко.|далеко\na|Мальчик осторожно открыл дверь.|осторожно\na|Мы поедем домой.|домой\na|Птица взлетела вверх.|вверх\na|Рыбка плавает внизу.|внизу\na|Лиса смело вошла в лес.|смело\na|Он часто ходит на реку.|часто\na|Мама ласково улыбнулась.|ласково\np|Я поднял упавший лист.|упавший\np|Под деревом лежал спящий пёс.|спящий\np|Мы любовались цветущим садом.|цветущим\np|Мама прочитала написанное письмо.|написанное\np|На небе виден летящий самолёт.|летящий\np|Мы смотрели на тающий снег.|тающий\np|Дети увидели бегущего оленя.|бегущего\np|Из трубы идёт поднимающийся дым.|поднимающийся\np|Я слышу поющих птиц.|поющих\np|На стене висит нарисованная картина.|нарисованная\np|Мальчик взял прочитанную книгу.|прочитанную\np|Вдали виден горящий костёр.|горящий\np|Девочка гладит дремлющего котёнка.|дремлющего\np|На окне стоит политый цветок.|политый\np|Вокруг лежали опавшие листья.|опавшие\np|Нас встретил улыбающийся дедушка.|улыбающийся\np|Мы нашли потерянный ключ.|потерянный\np|Мы услышали звучащую музыку.|звучащую\np|Туристы любовались сверкающим льдом.|сверкающим\np|Дети смотрели на плывущие облака.|плывущие\np|Папа помог упавшей девочке.|упавшей\nd|Девочка шла домой, напевая песенку.|напевая\nd|Мальчик, увидев друга, обрадовался.|увидев\nd|Я гуляю, слушая музыку.|слушая\nd|Нарисовав картину, дети показали её маме.|нарисовав\nd|Кот сидел, глядя на птиц.|глядя\nd|Прочитав книгу, я вернул её в библиотеку.|прочитав\nd|Бабушка вязала носки, поглядывая в окно.|поглядывая\nd|Папа чинил велосипед, насвистывая.|насвистывая\nd|Ребята вошли в класс, громко смеясь.|смеясь\nd|Проснувшись, мальчик умылся.|проснувшись\nd|Выпив чай, мама ушла на работу.|выпив\nd|Собака бежала, виляя хвостом.|виляя\nd|Закончив уроки, я пошёл гулять.|закончив\nd|Птицы летят на юг, громко крича.|крича\nd|Мы шли по лесу, собирая грибы.|собирая\nd|Дети сидели тихо, ожидая сказку.|ожидая\nd|Найдя ключ, Маша открыла дверь.|найдя\nd|Мальчик вышел из дома, захватив зонт.|захватив\nd|Ученик отвечал, волнуясь.|волнуясь\nd|Я ответил, не подумав.|подумав\nd|Подбежав к дому, мальчик постучал.|подбежав".split("\n");
-var S=RAW.map(function(r){var a=r.split("|");return {k:a[0],t:a[1],ans:a[2].split(",")}});
-var deck2=[],i2=0,ok2=0,done2=false;
-function start2(){deck2=take("g2",S,10,function(x){return x.t});i2=0;ok2=0;show2()}
-function show2(){
-  var n2=document.getElementById("n2"),box=document.getElementById("sent2");
-  box.innerHTML="";
-  if(i2>=deck2.length){
-    document.getElementById("task2").textContent="Готово!";
-    document.getElementById("m2").textContent="Правильных ответов: "+ok2+" из "+deck2.length+".";
-    document.getElementById("s2").textContent="";
-    n2.hidden=false;n2.textContent="Сыграть ещё раз";n2.onclick=start2;return;
-  }
-  done2=false;var c=deck2[i2];
-  document.getElementById("s2").textContent="Предложение "+(i2+1)+" из "+deck2.length+" · верно: "+ok2;
-  document.getElementById("task2").textContent="Нажми на слово: "+TASKNAMES[c.k]+".";
-  document.getElementById("m2").textContent="";
-  n2.hidden=true;n2.textContent="Дальше";n2.onclick=function(){i2++;show2()};
-  c.t.split(" ").forEach(function(raw){
-    var w=raw.replace(/[.,!?]/g,""),b=document.createElement("button");
-    b.className="tok";b.type="button";b.textContent=raw;
-    b.onclick=function(){
-      if(done2)return;done2=true;
-      if(c.ans.indexOf(w.toLowerCase())>-1){ok2++;b.classList.add("right");
-        document.getElementById("m2").textContent="Верно! "+HINTS[c.k]}
-      else{b.classList.add("wrong");
-        box.querySelectorAll(".tok").forEach(function(t){
-          if(c.ans.indexOf(t.textContent.replace(/[.,!?]/g,"").toLowerCase())>-1)t.classList.add("right")});
-        document.getElementById("m2").textContent="Не то слово. Правильный ответ подсвечен. "+HINTS[c.k]}
-      document.getElementById("s2").textContent="Предложение "+(i2+1)+" из "+deck2.length+" · верно: "+ok2;
-      document.getElementById("n2").hidden=false;document.getElementById("n2").focus();
-    };
-    box.appendChild(b);
-  });
-}
-/* game 3: pick the exact question for the word's form */
-var NOUN_ANIM=["кот","птица","учитель","собака","рыба"];
-var VQ={};"бежит:делает,читать:делать,рисует:делает,спит:делает,пойдём:сделаем,прыгает:делает,думал:делал,смеются:делают,пишет:делает,плывёт:делает,летит:делает,растёт:делает,играют:делают,строить:делать,считал:делал,поёт:делает,смотрит:делает,ждать:делать,открыл:сделал,закрыла:сделала,нашли:сделали,учится:делает,мечтает:делает,гуляли:делали,рассказать:сделать,танцует:делает,поймал:сделал,решает:делает,стоит:делает,лежит:делает,сидел:делал,шагает:делает,дышит:делает,помогаем:делаем,слушать:делать,купить:сделать,готовит:делает,зовёт:делает,несёт:делает,падает:делает".split(",").forEach(function(x){var a=x.split(":");VQ[a[0]]="что "+a[1]+"?"});
-var ADVQ={};"быстро:как,здесь:где,завтра:когда,вниз:куда,весело:как,домой:куда,громко:как,тихо:как,сегодня:когда,вчера:когда,там:где,вверх:куда,рядом:где,медленно:как,повсюду:где,снаружи:где,вперёд:куда,назад:куда,дружно:как,сейчас:когда,всегда:когда,никогда:когда,поздно:когда,рано:когда,осторожно:как,смело:как,красиво:как,слева:где,справа:где,везде:где,сюда:куда,туда:куда,отсюда:откуда,оттуда:откуда".split(",").forEach(function(x){var a=x.split(":");ADVQ[a[0]]=a[1]});
-var PAST_P=["упавший","пришедший","ушедший","выросший","прилетевший","проснувшийся","увидевший","нашедший","вернувшийся","исчезнувший","засмеявшийся","улетевший"];
-var PERF_D=["прочитав","поиграв","подумав","нарисовав","придя","пообедав","закончив","увидев","услышав","вернувшись","проснувшись","умывшись","открыв","написав","решив","собрав","поймав","вымыв","найдя","упав"];
-var QPOOL={
- d:["что делая?","что сделав?"],
- n:["кто?","что?"],
- j:["какой?","какая?","какое?","какие?"],
- v:["что делает?","что делают?","что делаем?","что делал?","что делала?","что делали?","что сделал?","что сделала?","что сделали?","что делать?","что сделать?","что сделает?","что сделаем?"],
- a:["как?","где?","когда?","куда?","откуда?"],
- p:["что делающий?","что сделавший?","что делающая?","что делающие?","что сделавшая?","что сделавшие?"]
-};
-function qOf(k,w){
-  if(k==="n")return NOUN_ANIM.indexOf(w)>-1?"кто?":"что?";
-  if(k==="j")return "какой?";
-  if(k==="v")return VQ[w];
-  if(k==="a")return ADVQ[w]+"?";
-  if(k==="d")return PERF_D.indexOf(w)>-1?"что сделав?":"что делая?";
-  return PAST_P.indexOf(w)>-1?"что сделавший?":"что делающий?";
-}
-/* варианты: верный вопрос, один неверный из той же части речи и два вопроса других частей речи */
-function choices3(cur){
-  var same=shuffle(QPOOL[cur.k].filter(function(x){return x!==cur.q}))[0];
-  var others=Object.keys(QPOOL).filter(function(k){return k!==cur.k&&!(cur.k==="p"&&k==="j")&&!(cur.k==="d"&&k==="a")});
-  var res=[cur.q,same];
-  shuffle(others).forEach(function(k){
-    if(res.length>=4)return;
-    var q=shuffle(QPOOL[k])[0];
-    if(res.indexOf(q)<0)res.push(q);
-  });
-  return res;
-}
-var deck3=[],i3=0,ok3=0,done3=false;
-function start3(){
-  var all=[];
-  Object.keys(WORDS).forEach(function(k){
-    var pool=k==="a"?Object.keys(ADVQ):WORDS[k];
-    take("g3"+k,pool,3).forEach(function(w){all.push({w:w,k:k,q:qOf(k,w)})})});
-  deck3=shuffle(all);i3=0;ok3=0;show3();
-}
-function show3(){
-  var n3=document.getElementById("n3"),o3=document.getElementById("o3");
-  o3.innerHTML="";
-  if(i3>=deck3.length){
-    document.getElementById("w3").textContent="Готово!";
-    document.getElementById("m3").textContent="Правильных ответов: "+ok3+" из "+deck3.length+".";
-    document.getElementById("s3").textContent="";
-    o3.style.display="none";n3.hidden=false;n3.textContent="Сыграть ещё раз";
-    n3.onclick=function(){o3.style.display="";start3()};return;
-  }
-  done3=false;var cur=deck3[i3];
-  document.getElementById("w3").textContent=cur.w;
-  document.getElementById("s3").textContent="Слово "+(i3+1)+" из "+deck3.length+" · верно: "+ok3;
-  document.getElementById("m3").textContent="Выбери вопрос, который точно подходит к этому слову.";
-  n3.hidden=true;n3.textContent="Дальше";n3.onclick=function(){i3++;show3()};
-  shuffle(choices3(cur)).forEach(function(q){
-    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=q;
-    b.onclick=function(){
-      if(done3)return;done3=true;
-      var m=document.getElementById("m3");
-      if(q===cur.q){ok3++;b.classList.add("right");m.textContent="Верно! «"+cur.w+"» — "+NAMES[cur.k]+": "+cur.q}
-      else{b.classList.add("wrong");
-        o3.querySelectorAll(".opt").forEach(function(x){if(x.textContent===cur.q)x.classList.add("right")});
-        m.textContent="«"+cur.w+"» — "+NAMES[cur.k]+". Подходит вопрос: "+cur.q}
-      document.getElementById("s3").textContent="Слово "+(i3+1)+" из "+deck3.length+" · верно: "+ok3;
-      n3.hidden=false;n3.focus();
-    };
-    o3.appendChild(b);
-  });
-}
-/* причастия: полная и краткая форма */
-var PP="написанный:рассказ,песня,письмо,стихи;прочитанный:журнал,книга,задание,сказки;нарисованный:рисунок,картина,солнышко,цветы;построенный:дом,школа,здание,мосты;вымытый:пол,чашка,окно,тарелки;сделанный:урок,работа,дело,уроки;открытый:магазин,дверь,окно,кабинеты;закрытый:музей,калитка,кафе,магазины;разбитый:стакан,ваза,зеркало,окна;сшитый:костюм,юбка,платье,перчатки;выученный:стих,песня,правило,слова;найденный:ключ,монета,кольцо,грибы;собранный:урожай,коллекция,яблоко,ягоды;накрытый:стол,кровать,ведро,столы;политый:цветок,грядка,поле,клумбы;украшенный:торт,ёлка,платье,залы;приготовленный:обед,каша,мясо,блюда;забытый:зонт,шапка,пальто,вещи;взятый:мяч,сумка,ведро,вещи;спрятанный:клад,монета,яйцо,подарки;выполненный:заказ,задача,задание,упражнения;начатый:урок,работа,дело,занятия;убранный:стол,комната,бельё,игрушки;отправленный:пакет,посылка,сообщение,письма;заполненный:бланк,анкета,поле,таблицы";
-var FE=["ый","ая","ое","ые"],SE=["","а","о","ы"];
-var PART=PP.split(";").map(function(x){
-  var a=x.split(":"),stem=a[0].slice(0,-2);
-  var sh=/нн$/.test(stem)?stem.slice(0,-1):stem;
-  return {name:a[0],stem:stem,sh:sh,nouns:a[1].split(",")};
-});
-var AITEMS=[],BITEMS=[];
-PART.forEach(function(p){for(var i=0;i<4;i++){
-  AITEMS.push({w:p.stem+FE[i],t:"f"});AITEMS.push({w:p.sh+SE[i],t:"s"});
-  BITEMS.push({p:p,i:i,noun:p.nouns[i]});
-}});
-function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
-/* игра А */
-var deck4a=[],i4a=0,ok4a=0,done4a=false;
-function start4a(){deck4a=take("g4a",AITEMS,10,function(x){return x.w});i4a=0;ok4a=0;show4a()}
-function show4a(){
-  var o=document.getElementById("o4a"),n=document.getElementById("n4a");o.innerHTML="";
-  if(i4a>=deck4a.length){
-    document.getElementById("w4a").textContent="Готово!";
-    document.getElementById("m4a").textContent="Правильных ответов: "+ok4a+" из "+deck4a.length+".";
-    document.getElementById("s4a").textContent="";n.hidden=false;n.textContent="Сыграть ещё раз";n.onclick=start4a;return;
-  }
-  done4a=false;var cur=deck4a[i4a];
-  document.getElementById("w4a").textContent=cur.w;
-  document.getElementById("s4a").textContent="Слово "+(i4a+1)+" из "+deck4a.length+" · верно: "+ok4a;
-  document.getElementById("m4a").textContent="Это полная или краткая форма причастия?";
-  n.hidden=true;n.textContent="Дальше";n.onclick=function(){i4a++;show4a()};
-  [["f","Полная"],["s","Краткая"]].forEach(function(x){
-    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=x[1];
-    b.onclick=function(){
-      if(done4a)return;done4a=true;
-      var m=document.getElementById("m4a");
-      var why=cur.t==="f"?"Полная форма отвечает на вопрос «какой?» и описывает предмет.":"Краткая форма отвечает на вопрос «что сделано?» и обычно служит сказуемым.";
-      if(x[0]===cur.t){ok4a++;b.classList.add("right");m.textContent="Верно! "+why}
-      else{b.classList.add("wrong");
-        o.querySelectorAll(".opt").forEach(function(y){if(y.textContent===(cur.t==="f"?"Полная":"Краткая"))y.classList.add("right")});
-        m.textContent="«"+cur.w+"» — "+(cur.t==="f"?"полная":"краткая")+" форма. "+why}
-      document.getElementById("s4a").textContent="Слово "+(i4a+1)+" из "+deck4a.length+" · верно: "+ok4a;
-      n.hidden=false;n.focus();
-    };
-    o.appendChild(b);
-  });
-}
-/* игра Б */
-var deck4b=[],i4b=0,ok4b=0,done4b=false;
-function start4b(){deck4b=take("g4b",BITEMS,10,function(x){return x.p.name+x.noun});i4b=0;ok4b=0;show4b()}
-function show4b(){
-  var o=document.getElementById("o4b"),n=document.getElementById("n4b");o.innerHTML="";
-  if(i4b>=deck4b.length){
-    document.getElementById("w4b").textContent="Готово!";
-    document.getElementById("m4b").textContent="Правильных ответов: "+ok4b+" из "+deck4b.length+".";
-    document.getElementById("s4b").textContent="";n.hidden=false;n.textContent="Сыграть ещё раз";n.onclick=start4b;return;
-  }
-  done4b=false;var cur=deck4b[i4b];
-  var right=cur.p.sh+SE[cur.i];
-  document.getElementById("w4b").textContent=cap(cur.noun)+" ___ ("+cur.p.name+")";
-  document.getElementById("s4b").textContent="Предложение "+(i4b+1)+" из "+deck4b.length+" · верно: "+ok4b;
-  document.getElementById("m4b").textContent="Выбери краткую форму, которая подходит к слову «"+cur.noun+"».";
-  n.hidden=true;n.textContent="Дальше";n.onclick=function(){i4b++;show4b()};
-  shuffle(SE.map(function(e){return cur.p.sh+e})).forEach(function(f){
-    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=f;
-    b.onclick=function(){
-      if(done4b)return;done4b=true;
-      var m=document.getElementById("m4b");
-      if(f===right){ok4b++;b.classList.add("right");m.textContent="Верно! "+cap(cur.noun)+" "+right+"."}
-      else{b.classList.add("wrong");
-        o.querySelectorAll(".opt").forEach(function(y){if(y.textContent===right)y.classList.add("right")});
-        m.textContent="Правильно: "+cur.noun+" "+right+". Окончание зависит от рода и числа слова."}
-      document.getElementById("s4b").textContent="Предложение "+(i4b+1)+" из "+deck4b.length+" · верно: "+ok4b;
-      n.hidden=false;n.focus();
-    };
-    o.appendChild(b);
-  });
-}
-document.querySelectorAll("#nav4 button").forEach(function(b){b.onclick=function(){
-  document.querySelectorAll("#nav4 button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
-  document.getElementById("pa").style.display=b.dataset.p==="pa"?"":"none";
-  document.getElementById("pb").style.display=b.dataset.p==="pb"?"":"none";
-}});
-/* игра «Охота за словами» */
-var ORDER=["n","j","v","a","p","d"];
-var TNAME5={n:"существительные",j:"прилагательные",v:"глаголы",a:"наречия",p:"причастия",d:"деепричастия"};
-var TCOL5={n:"var(--noun)",j:"var(--adj)",v:"var(--verb)",a:"var(--adv)",p:"var(--part)",d:"var(--ger)"};
-var t5=0,score5=0,found5=0,target5="n",lock5=true,run5=false,tick5=null,prev5="",best5=0;
-try{best5=parseInt(localStorage.getItem("pr_best5")||"0",10)||0}catch(e){}
-function stat5(){document.getElementById("s5").textContent="Время: "+t5+" · Очки: "+score5+" · Рекорд: "+best5}
-function round5(){
-  var k;do{k=ORDER[Math.floor(Math.random()*ORDER.length)]}while(k===prev5);
-  prev5=k;target5=k;found5=0;lock5=false;
-  var items=take("g5"+k,WORDS[k],3).map(function(w){return {w:w,k:k}});
-  var others=shuffle(ORDER.filter(function(x){return x!==k}));
-  others.push(others[0]);
-  others.forEach(function(dk){take("g5"+dk,WORDS[dk],1).forEach(function(w){items.push({w:w,k:dk})})});
-  var t=document.getElementById("t5");t.textContent="Найди: "+TNAME5[k];t.style.color=TCOL5[k];
-  var c=document.getElementById("c5");c.innerHTML="";
-  shuffle(items).forEach(function(it){
-    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=it.w;b.dataset.k=it.k;
-    b.onclick=function(){
-      if(lock5||b.disabled||!run5)return;b.disabled=true;
-      var m=document.getElementById("m5");
-      if(it.k===target5){
-        b.classList.add("right");score5++;found5++;m.textContent="Верно!";
-        if(found5===3){t5+=4;lock5=true;setTimeout(function(){if(run5)round5()},500)}
-      }else{
-        b.classList.add("wrong");t5=Math.max(0,t5-3);
-        m.textContent="«"+it.w+"» — "+NAMES[it.k]+". Минус 3 секунды.";
-        if(t5===0)end5();
-      }
-      stat5();
-    };
-    c.appendChild(b);
-  });
-}
-function end5(){
-  if(!run5)return;run5=false;lock5=true;clearInterval(tick5);
-  if(score5>best5){best5=score5;try{localStorage.setItem("pr_best5",String(best5))}catch(e){}}
-  document.querySelectorAll("#c5 .opt").forEach(function(b){
-    if(!b.disabled&&b.dataset.k===target5)b.style.outline="3px solid var(--ok)";
-  });
-  document.getElementById("m5").textContent="Время вышло! Найдено слов: "+score5+". Рекорд: "+best5+". Зелёной рамкой отмечены слова, которые ты не успел найти.";
-  var bt=document.getElementById("b5");bt.hidden=false;bt.textContent="Сыграть ещё раз";stat5();
-}
-function start5(){
-  clearInterval(tick5);t5=60;score5=0;prev5="";run5=true;
-  document.getElementById("m5").textContent="";document.getElementById("b5").hidden=true;
-  stat5();round5();
-  tick5=setInterval(function(){t5--;if(t5<=0){t5=0;stat5();end5()}else stat5()},1000);
-}
-document.getElementById("b5").onclick=start5;
-/* игра «Падающие слова» */
-var lives6=3,score6=0,best6=0,combo6=0,run6=false,cur6=null,y6=0,dur6=7000,last6=0,wait6=0,raf6=0;
-try{best6=parseInt(localStorage.getItem("pr_best6")||"0",10)||0}catch(e){}
-function stat6(){
-  var h="";for(var i=0;i<3;i++)h+=i<lives6?"❤️":"🖤";
-  document.getElementById("s6").textContent=h+" · Очки: "+score6+" · Серия: "+combo6+" · Рекорд: "+best6;
-}
-function place6(){
-  var f=document.getElementById("f6"),el=document.getElementById("fw6");
-  el.style.top=(Math.min(1,y6)*Math.max(0,f.clientHeight-el.offsetHeight))+"px";
-}
-var bag6=[],lastK6="";
-function nextType6(){
-  if(!bag6.length){
-    do{bag6=shuffle(ORDER)}while(bag6[0]===lastK6);
-  }
-  lastK6=bag6.shift();
-  return lastK6;
-}
-function nextWord6(){
-  var k=nextType6();
-  var w=take("g6"+k,WORDS[k],1)[0];
-  cur6={w:w,k:k};y6=0;wait6=0;
-  var el=document.getElementById("fw6");
-  el.textContent=w;el.className="fall";el.style.display="";
-  el.style.left=(25+Math.random()*50)+"%";place6();
-}
-function settle6(ok,chosen){
-  var el=document.getElementById("fw6"),m=document.getElementById("m6");
-  el.classList.add(ok?"right":"wrong");
-  if(ok){
-    score6++;combo6++;dur6=Math.max(2800,dur6-150);
-    m.textContent="Верно! «"+cur6.w+"» — "+NAMES[cur6.k]+".";
-    if(combo6%5===0&&lives6<3){lives6++;m.textContent+=" Серия из 5: сердце вернулось!"}
-  }else{
-    lives6--;combo6=0;
-    m.textContent=(chosen?"Не то. ":"Не успел! ")+"«"+cur6.w+"» — "+NAMES[cur6.k]+". "+HINTS[cur6.k];
-  }
-  cur6=null;wait6=1100;stat6();
-}
-function answer6(k){if(!run6||!cur6)return;settle6(k===cur6.k,true)}
-function loop6(now){
-  if(!run6)return;
-  var dt=Math.min(now-last6,100);last6=now;
-  if(document.getElementById("g6").classList.contains("on")){
-    if(cur6){
-      y6+=dt/dur6;place6();
-      if(y6>=1)settle6(false,false);
-    }else{
-      wait6-=dt;
-      if(wait6<=0){if(lives6<=0)end6();else nextWord6()}
-    }
-  }
-  raf6=requestAnimationFrame(loop6);
-}
-function end6(){
-  run6=false;cancelAnimationFrame(raf6);
-  if(score6>best6){best6=score6;try{localStorage.setItem("pr_best6",String(best6))}catch(e){}}
-  document.getElementById("fw6").style.display="none";
-  document.getElementById("m6").textContent="Игра окончена! Верных ответов: "+score6+". Рекорд: "+best6+".";
-  var b=document.getElementById("b6");b.hidden=false;b.textContent="Сыграть ещё раз";stat6();
-}
-function start6(){
-  cancelAnimationFrame(raf6);
-  lives6=3;score6=0;combo6=0;dur6=7000;run6=true;bag6=[];lastK6="";
-  document.getElementById("m6").textContent="";document.getElementById("b6").hidden=true;
-  stat6();nextWord6();last6=performance.now();raf6=requestAnimationFrame(loop6);
-}
-document.getElementById("b6").onclick=start6;
-document.querySelectorAll("#o6 .opt").forEach(function(b){b.onclick=function(){answer6(b.dataset.k)}});
-document.getElementById("reset").onclick=function(){used={};try{localStorage.removeItem("pr_used")}catch(e){}
-  document.querySelectorAll(".opts").forEach(function(o){o.style.display=""});start1();start2();start3();start4a();start4b()};
-start1();start2();start3();start4a();start4b();
-</script>
 </body>
 </html>
